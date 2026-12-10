@@ -13,7 +13,7 @@
 |---|---|---|
 | **A. Always-on (Recommended)** | Paste the System Prompt below into ChatGPT Custom GPT / Custom Instructions, Gemini Gem, or Claude Project Instructions | Daily use |
 | **B. Quick one-off** | Start a new chat, paste the System Prompt first, then send your request | Occasional use |
-| **C. AI Coding Tools (Codex / Claude Code / Antigravity)** | Copy [skills/prompt-levers-en](../../skills/prompt-levers-en/SKILL.md) to your skills folder (e.g. `~/.codex/skills/prompt-levers-en/`), or add the core rules to `~/.codex/AGENTS.md` | Coding workflows |
+| **C. AI Coding Tools (Codex / Claude Code / Antigravity)** | Use the dedicated [Refinement Coach skill](../../skills/prompt-levers-en/SKILL.md) instead: trigger it with `refine:` and it asks context-aware questions before adding levers (see [install guide](../../README.md#-for-coding-agents-refinement-coach-skill)) | Coding workflows |
 
 Once set up, just send your request:
 

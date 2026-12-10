@@ -55,7 +55,36 @@ Assistant: 🔧 Levers: #ask-first #user-embodiment #extreme-compression
 
 - Start with `Run:` → Applies levers directly and delivers the final output
 - Start with `Boost:` → Audits your existing prompt and layers on missing levers
-- **For Codex / Claude Code / Antigravity** → Install [skills/prompt-levers-en](skills/prompt-levers-en/SKILL.md) (e.g. copy to `~/.codex/skills/prompt-levers-en/SKILL.md`) and say *"apply levers"*
+
+---
+
+## 🧩 For Coding Agents: Refinement Coach Skill
+
+In **Antigravity, Codex, or Claude Code**, start your request with `refine:`. The skill **reads your current conversation and project code**, asks a few pointed questions to help you figure out what you actually want, then produces a lever-powered prompt.
+
+```text
+You: refine: the auth module is a mess, I want to clean it up
+AI:  I looked at src/auth/. Three questions:
+     1. Session and JWT logic coexist. After the refactor:
+        A. Keep only JWT (recommended)  B. Support both  C. Keep only Session
+     ...
+     Reply with letters, e.g. "1A 2C 3A", or "you decide" to accept all recommendations.
+You: 1A 2C 3A
+AI:  🎯 What you actually want / 🔧 Selected levers / ✨ Refined prompt
+     Reply "run" to start, or copy it into a fresh session.
+```
+
+- **Stays out of the way**: triggers only on `refine:`, `lever:`, or `clarify:`; otherwise it costs just a one-line description.
+- **Refines, never executes**: no files are touched until you confirm.
+- **Self-contained output**: the refined prompt includes file paths, current state, and constraints, so it works in a brand-new session.
+
+**Install**: copy the whole [skills/prompt-levers-en](skills/prompt-levers-en/SKILL.md) folder (or the Chinese [skills/prompt-levers](skills/prompt-levers/SKILL.md)) into:
+
+| Tool | Global skills folder |
+|---|---|
+| Antigravity | `~/.gemini/config/skills/prompt-levers-en/` |
+| Codex | `~/.codex/skills/prompt-levers-en/` |
+| Claude Code | `~/.claude/skills/prompt-levers-en/` |
 
 ---
 
@@ -117,7 +146,7 @@ Every domain file ends with a ready-to-copy **🔥 Signature Combo**.
 | File | Description |
 |---|---|
 | [🤖 en/assistant/](en/assistant/README.md) | Lever Assistant: paste once, auto-apply levers to any request |
-| [🧩 skills/prompt-levers-en](skills/prompt-levers-en/SKILL.md) | Agent Skill for Codex CLI, Claude Code, and Antigravity |
+| [🧩 skills/prompt-levers-en](skills/prompt-levers-en/SKILL.md) | Refinement Coach skill for Codex, Claude Code, and Antigravity: asks context-aware questions, then adds levers |
 | [🧬 en/combos.md](en/combos.md) | 10 universal combos: Red vs. Blue, Pre-Mortem, Extreme Reforge, Roundtable… |
 | [📐 en/templates.md](en/templates.md) | Universal formula, goal-to-lever lookup table, 5 structured templates |
 | [⚠️ en/pitfalls.md](en/pitfalls.md) | Pitfalls & Safety Guide: avoid hallucinations and silent omissions |

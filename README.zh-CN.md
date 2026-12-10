@@ -55,7 +55,36 @@
 
 - 以 `直接做：` 开头 → 自动套用杠杆，直接给出结果
 - 以 `加强：` 开头 → 给你已有的提示词再加杠杆
-- **Codex / Claude Code / Antigravity** → 把 [skills/prompt-levers](skills/prompt-levers/SKILL.md) 复制到技能目录（如 `~/.codex/skills/prompt-levers/SKILL.md`），说一句「加杠杆」即可触发
+
+---
+
+## 🧩 编程工具专用：润色教练 Skill
+
+在 **Antigravity、Codex、Claude Code** 里，发需求之前先打 `润色：`，它会**结合当前对话和项目代码**问你几个关键问题，帮你想清楚真正要什么，再生成加好杠杆的提示词。
+
+```text
+你：润色：登录模块太乱了，想改一下
+AI：我看了 src/auth/，有 3 个问题需要你确认：
+    1. Session 和 JWT 两套逻辑并存，重构后怎么处理？
+       A. 只保留 JWT（推荐）  B. 两套都兼容  C. 只保留 Session
+    ……
+    直接回复字母，例如「1A 2C 3A」；回复「你定」则全部采用推荐项。
+你：1A 2C 3A
+AI：🎯 你真正想要的 / 🔧 选用杠杆 / ✨ 润色后的提示词
+    回复「执行」开始做，或者复制到新会话。
+```
+
+- **不会干扰平时的对话**：只有以 `润色：`、`加杠杆：`、`帮我理清：` 开头时才会触发，其余时间只占一行描述。
+- **只润色，不动手**：你确认之前，它不会修改任何文件。
+- **润色结果自包含**：提示词里写明了文件路径、现状和约束，复制到新会话也能直接用。
+
+**安装**：把 [skills/prompt-levers](skills/prompt-levers/SKILL.md) 整个文件夹复制到对应目录：
+
+| 工具 | 全局技能目录 |
+|---|---|
+| Antigravity | `~/.gemini/config/skills/prompt-levers/` |
+| Codex | `~/.codex/skills/prompt-levers/` |
+| Claude Code | `~/.claude/skills/prompt-levers/` |
 
 ---
 
@@ -117,7 +146,7 @@
 | 文件 | 内容 |
 |---|---|
 | [🤖 assistant/](assistant/README.md) | 杠杆助手：复制一段文字，让 AI 自动给你的需求加杠杆 |
-| [🧩 skills/prompt-levers](skills/prompt-levers/SKILL.md) | 给 Codex、Claude Code、Antigravity 用的自动加杠杆技能 |
+| [🧩 skills/prompt-levers](skills/prompt-levers/SKILL.md) | 润色教练技能：结合上下文提问、理清需求、再加杠杆（Codex / Claude Code / Antigravity） |
 | [🧬 combos.md](combos.md) | 10 种通用组合技：红蓝对抗、死亡复盘、极限重铸、圆桌决策…… |
 | [📐 templates.md](templates.md) | 万能公式、按目标查杠杆的速查表、5 种结构化模板 |
 | [⚠️ pitfalls.md](pitfalls.md) | 避坑指南：极限提示词的副作用及应对方法 |

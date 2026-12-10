@@ -11,7 +11,7 @@
 |---|---|---|
 | **A. 长期使用（推荐）** | 把下方「系统提示词」粘贴到 ChatGPT 的「自定义 GPT」或「自定义指令」、Gemini 的 Gem、Claude 的 Project 指令里 | 天天用 |
 | **B. 临时使用** | 新开一个对话，先粘贴系统提示词，再发送你的需求 | 偶尔用 |
-| **C. AI 编程工具（Codex / Claude Code / Antigravity）** | 把 [skills/prompt-levers](../skills/prompt-levers/SKILL.md) 复制到对应工具的技能目录（如 Codex 的 `~/.codex/skills/prompt-levers/`），或将精简规则写入 `~/.codex/AGENTS.md` | 写代码时用 |
+| **C. AI 编程工具（Codex / Claude Code / Antigravity）** | 改用专门的 [润色教练 Skill](../skills/prompt-levers/SKILL.md)：以 `润色：` 开头触发，会结合项目上下文提问后再加杠杆（安装方法见[首页](../README.zh-CN.md#-编程工具专用润色教练-skill)） | 写代码时用 |
 
 设置好之后，这样发送需求即可：
 
