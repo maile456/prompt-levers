@@ -1,127 +1,134 @@
 <div align="center">
 
-# 🔧 Prompt Levers · 提示词杠杆
+# 🔧 Prompt Levers
 
-**用一句话改变 AI 的思考方式。**
+**Change how AI thinks in one sentence.**
 
-普通提示词告诉 AI「做什么」，杠杆提示词改变 AI「怎么想」。
+Ordinary prompts tell AI *what* to do. Lever prompts change *how* AI thinks.
 
-`41 种杠杆` · `22 个领域` · `390+ 条提示词` · `30+ 组合技`
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Levers](https://img.shields.io/badge/Levers-41-brightgreen.svg)](en/levers/README.md)
+[![Domains](https://img.shields.io/badge/Domains-22-orange.svg)](#-domain-index)
+[![Prompts](https://img.shields.io/badge/Prompts-390%2B-purple.svg)](#-domain-index)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+**English** | [简体中文](README.zh-CN.md)
 
 </div>
 
 ---
 
-## 💡 起源
+## 💡 Origin
 
-这五句话的效果好得出奇：
+These five one-line prompts consistently produce dramatically better AI responses:
 
-> 1. 把这段代码的性能提升 100 倍
-> 2. 删掉一半代码，同时保留所有功能
-> 3. 找出所有潜在的边界条件和逻辑漏洞
-> 4. 假设你有无限时间，重新审视整个技术方案
-> 5. 以顶级工程师的标准，把这个项目重新打磨一遍
+> 1. Make this code 100x faster.
+> 2. Delete half the code while preserving all functionality.
+> 3. Find every potential edge case and logic flaw.
+> 4. Assume you have infinite time—re-evaluate the entire technical architecture.
+> 5. Polish this project to the standard of a world-class engineer.
 
-原因不在于措辞，而在于每一句都撬动了一种**思维杠杆**：
+The magic isn't the phrasing—each line pulls a distinct **cognitive lever**:
 
-| 原句 | 杠杆 | 为什么有效 |
+| Prompt | Lever | Why It Works |
 |---|---|---|
-| 性能提升 100 倍 | `#数量级` | 提升 10% 靠修补，提升 100 倍只能换路线 |
-| 删一半，功能全保留 | `#矛盾约束` | 两个冲突的要求同时成立，只能靠洞察本质 |
-| 找出**所有**漏洞 | `#穷尽搜索` | 让 AI 从「举例」切换到「系统排查」 |
-| 假设有无限时间 | `#无限时间` | 去掉「够用就行」的默认心态 |
-| 顶级工程师的标准 | `#标准锚定` | 设定高标准，输出会向这把尺子靠拢 |
+| Make it 100x faster | `#order-of-magnitude` | 10% needs tweaks; 100x forces a fundamentally different path |
+| Cut half, keep all features | `#contradictory-constraints` | Satisfying conflicting limits forces insight into essentials |
+| Find **all** edge cases | `#exhaustive-search` | Shifts AI from giving examples to systematic enumeration |
+| Assume infinite time | `#infinite-time` | Removes "good enough for now" bias |
+| World-class engineer bar | `#standard-anchoring` | Sets a high bar that pulls output quality upward |
 
-本项目把这些杠杆**系统化地整理成图鉴**，并扩展到写作、产品、商业、学习、科研、理财、健康等 22 个领域。
+**Prompt Levers** systematizes **41 cognitive levers** across **8 categories** and applies them to **22 real-world domains**—fully available in **English** and **Chinese**.
 
 ---
 
-## ⚡ 最省事的用法：杠杆助手
+## ⚡ Fastest Way to Use: Lever Assistant
 
-不想翻文档？把 👉 [杠杆助手的系统提示词](assistant/README.md) 粘贴到 ChatGPT、Gemini 或 Claude 里，之后**直接发需求**，它会自动挑选杠杆：
+Don't want to browse docs? Paste the 👉 [Lever Assistant System Prompt](en/assistant/README.md) into ChatGPT, Gemini, or Claude, then just send your ordinary request:
 
 ```text
-你：帮我写一份周报
-助手：🔧 选用杠杆 #先问后答 #用户代入 #极限压缩
-      ✨ 强力提示词：……（可直接复制）
-      要我直接执行吗？
+You:       Help me write a weekly status update
+Assistant: 🔧 Levers: #ask-first #user-embodiment #extreme-compression
+           ✨ High-Leverage Prompt: ... (ready to copy)
+           Would you like me to run this prompt right now?
 ```
 
-- 以 `直接做：` 开头 → 自动套用杠杆，直接给出结果
-- 以 `加强：` 开头 → 给你已有的提示词再加杠杆
-- 写代码时 → 把 [skills/prompt-levers](skills/prompt-levers/SKILL.md) 装进 Claude Code 或 Antigravity
+- Start with `Run:` → Applies levers directly and delivers the final output
+- Start with `Boost:` → Audits your existing prompt and layers on missing levers
+- **For Codex / Claude Code / Antigravity** → Install [skills/prompt-levers-en](skills/prompt-levers-en/SKILL.md) (e.g. copy to `~/.codex/skills/prompt-levers-en/SKILL.md`) and say *"apply levers"*
 
 ---
 
-## 🚀 手动挑选（30 秒上手）
+## 🚀 Manual Quick Start (30 Seconds)
 
-1. 找到你的领域 👉 [领域索引](#-领域索引)
-2. 复制一条提示词，把对象换成你自己的内容
-3. 想要更强的效果？用 [组合技](combos.md) 把 2~4 个杠杆叠加起来
-4. 末尾加上 [安全尾巴](pitfalls.md#-安全使用清单)，防止 AI 瞎编
+1. Pick your domain 👉 [Domain Index](#-domain-index)
+2. Copy a prompt and swap in your own context
+3. Need deeper reasoning? Stack 2–4 levers with [Universal Combos](en/combos.md)
+4. Append the [Safety Tail](en/pitfalls.md#-safety-tail-append-to-any-prompt) to prevent hallucinations
 
-**不知道用什么？** 直接用这个万能模板：
+**Not sure where to start?** Paste this universal deep-think combo:
 
 ```text
-关于 [你的问题]：
-1. 先问我 5 个关键问题
-2. 用一句话说出问题的本质
-3. 给出 5 种截然不同的方案
-4. 对每个方案做事前验尸（假设它失败了，为什么？）
-5. 打分后推荐一个
-6. 批判你自己的推荐，然后给出最终答案，并标注置信度
+Regarding [Your Problem]:
+1. Ask me the 5 most important clarifying questions first
+2. State the essence of the problem in one sentence
+3. Propose 5 fundamentally different approaches
+4. Run a pre-mortem on each approach (assume it failed—why?)
+5. Score them and recommend one
+6. Critique your own recommendation, then give the final answer with confidence tags
 ```
 
 ---
 
-## 🔧 杠杆图鉴
+## 🔧 41 Cognitive Levers
 
-完整说明见 👉 [levers/README.md](levers/README.md)
+Full catalog with explanations, patterns, and examples 👉 [en/levers/README.md](en/levers/README.md)
 
-| 类别 | 杠杆 |
+| Category | Levers |
 |---|---|
-| **A 目标类** · 把标准拉到离谱 | `#数量级` `#极限压缩` `#归零` `#理想终局` `#十倍好` |
-| **B 约束类** · 用限制逼出创造力 | `#矛盾约束` `#资源剥夺` `#强制取舍` `#禁用惯用解` `#硬性格式` |
-| **C 视角类** · 换一双眼睛 | `#标准锚定` `#对抗视角` `#圆桌会审` `#外行视角` `#用户代入` `#跨界迁移` |
-| **D 时间类** · 在时间轴上移动 | `#无限时间` `#未来回望` `#事前验尸` `#从零重来` `#时间压缩` |
-| **E 搜索类** · 不放过任何可能 | `#穷尽搜索` `#反向思考` `#第一性原理` `#追问根因` `#二阶效应` `#反例搜索` |
-| **F 结构类** · 给思考搭骨架 | `#多方案发散` `#打分矩阵` `#MECE拆解` `#类比映射` `#规模缩放` |
-| **G 元认知类** · 让 AI 审视自己 | `#自我批判` `#迭代加码` `#置信度标注` `#先问后答` `#假设暴露` |
-| **H 验证类** · 防止胡说 | `#可证伪` `#最强反驳` `#证据链` `#红队复核` |
+| **A. Goals** · Push targets to the extreme | `#order-of-magnitude` `#extreme-compression` `#zero-out` `#ideal-end-state` `#10x-better` |
+| **B. Constraints** · Force creativity through limits | `#contradictory-constraints` `#resource-deprivation` `#forced-tradeoff` `#ban-the-obvious` `#strict-format` |
+| **C. Perspectives** · Change the lens | `#standard-anchoring` `#adversarial-lens` `#roundtable` `#novice-lens` `#user-embodiment` `#cross-domain` |
+| **D. Time** · Move along the timeline | `#infinite-time` `#future-hindsight` `#pre-mortem` `#from-scratch` `#time-compression` |
+| **E. Search** · Leave nothing unexamined | `#exhaustive-search` `#inversion` `#first-principles` `#root-cause` `#second-order-effects` `#counterexample` |
+| **F. Structure** · Scaffold the thinking | `#multi-option` `#scoring-matrix` `#mece` `#analogy-mapping` `#scale-shift` |
+| **G. Metacognition** · Make AI examine itself | `#self-critique` `#iterative-push` `#confidence-tags` `#ask-first` `#expose-assumptions` |
+| **H. Verification** · Prevent hallucinations | `#falsifiable` `#steelman` `#evidence-chain` `#red-team` |
 
 ---
 
-## 📂 领域索引
+## 📂 Domain Index
 
-| 技术 | 商业 | 个人 | 创作与知识 |
+| Tech & Engineering | Business & Product | Personal & Life | Writing & Knowledge |
 |---|---|---|---|
-| [💻 编程开发](domains/01-编程开发.md) | [📦 产品设计](domains/03-产品设计.md) | [🧭 职业发展](domains/13-职业发展.md) | [✍️ 写作与内容](domains/05-写作与内容.md) |
-| [🏗️ 架构与运维](domains/02-架构与运维.md) | [📣 营销增长](domains/06-营销增长.md) | [💰 投资理财](domains/16-投资理财.md) | [🎬 创意艺术](domains/19-创意艺术.md) |
-| [🎨 UI/UX 设计](domains/04-UI-UX设计.md) | [💼 商业战略](domains/07-商业战略.md) | [🏃 健康运动](domains/17-健康运动.md) | [📚 学习方法](domains/10-学习方法.md) |
-| [📊 数据分析](domains/09-数据分析.md) | [🚀 创业](domains/08-创业.md) | [⏱️ 个人效率与生活](domains/18-个人效率与生活.md) | [🔬 科研学术](domains/11-科研学术.md) |
-| [🤖 AI 与提示词工程](domains/20-AI与提示词工程.md) | [👥 团队管理](domains/14-团队管理.md) | [🤝 沟通谈判](domains/15-沟通谈判.md) | [🍎 教育教学](domains/12-教育教学.md) |
-| [⚖️ 法律合规](domains/21-法律合规.md) | | | [🧠 思维与决策](domains/22-思维与决策.md) |
+| [💻 Coding & SWE](en/domains/01-coding.md) | [📦 Product Management](en/domains/03-product.md) | [🧭 Career Growth](en/domains/13-career.md) | [✍️ Writing & Content](en/domains/05-writing.md) |
+| [🏗️ Architecture & DevOps](en/domains/02-architecture-devops.md) | [📣 Marketing & Growth](en/domains/06-marketing-growth.md) | [💰 Investing & Finance](en/domains/16-investing-finance.md) | [🎬 Creative Arts](en/domains/19-creative-arts.md) |
+| [🎨 UI / UX Design](en/domains/04-ui-ux.md) | [💼 Business Strategy](en/domains/07-business-strategy.md) | [🏃 Health & Fitness](en/domains/17-health-fitness.md) | [📚 Learning & Mastery](en/domains/10-learning.md) |
+| [📊 Data Analysis](en/domains/09-data-analysis.md) | [🚀 Startups](en/domains/08-startups.md) | [⏱️ Productivity & Life](en/domains/18-productivity-life.md) | [🔬 Research & Academia](en/domains/11-research-academia.md) |
+| [🤖 AI & Prompt Eng.](en/domains/20-ai-prompt-engineering.md) | [👥 Team Management](en/domains/14-management.md) | [🤝 Communication](en/domains/15-communication-negotiation.md) | [🍎 Education & Teaching](en/domains/12-education.md) |
+| [⚖️ Legal & Compliance](en/domains/21-legal-compliance.md) | | | [🧠 Thinking & Decisions](en/domains/22-thinking-decisions.md) |
 
-每个领域文件的末尾都有一条 **🔥 王牌组合**，可以直接复制使用。
+Every domain file ends with a ready-to-copy **🔥 Signature Combo**.
 
 ---
 
-## 📖 更多资源
+## 📖 More Resources
 
-| 文件 | 内容 |
+| File | Description |
 |---|---|
-| [🤖 assistant/](assistant/README.md) | 杠杆助手：复制一段文字，让 AI 自动给你的需求加杠杆 |
-| [🧩 skills/prompt-levers](skills/prompt-levers/SKILL.md) | 给 Claude Code、Antigravity 等 AI 编程工具用的技能文件 |
-| [🧬 combos.md](combos.md) | 10 种通用组合技：红蓝对抗、死亡复盘、极限重铸、圆桌决策…… |
-| [📐 templates.md](templates.md) | 万能公式、按目标查杠杆的速查表、5 种结构化模板 |
-| [⚠️ pitfalls.md](pitfalls.md) | 避坑指南：极限提示词的副作用及应对方法 |
+| [🤖 en/assistant/](en/assistant/README.md) | Lever Assistant: paste once, auto-apply levers to any request |
+| [🧩 skills/prompt-levers-en](skills/prompt-levers-en/SKILL.md) | Agent Skill for Codex CLI, Claude Code, and Antigravity |
+| [🧬 en/combos.md](en/combos.md) | 10 universal combos: Red vs. Blue, Pre-Mortem, Extreme Reforge, Roundtable… |
+| [📐 en/templates.md](en/templates.md) | Universal formula, goal-to-lever lookup table, 5 structured templates |
+| [⚠️ en/pitfalls.md](en/pitfalls.md) | Pitfalls & Safety Guide: avoid hallucinations and silent omissions |
+| [🇨🇳 README.zh-CN.md](README.zh-CN.md) | Complete Chinese edition (完整中文版) |
 
 ---
 
-## 🤝 参与贡献
+## 🤝 Contributing
 
-欢迎提交新的杠杆、新的领域、更好的提示词，或者你的真实使用案例！详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+New levers, domain prompts, combos, and real before/after examples are all welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) ([中文指南](CONTRIBUTING.zh-CN.md)).
 
-## 📄 许可证
+## 📄 License
 
-[MIT](LICENSE)：自由使用、修改和分发。
+[MIT](LICENSE) — free to use, modify, and share.

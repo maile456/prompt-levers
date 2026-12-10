@@ -1,72 +1,65 @@
-# 🤝 贡献指南
+# 🤝 Contributing Guide
 
-感谢你愿意让这个项目变得更好！
+[English](CONTRIBUTING.md) | [简体中文](CONTRIBUTING.zh-CN.md)
 
-## 可以贡献什么
+Thank you for helping make **Prompt Levers** better!
 
-| 类型 | 说明 |
+## What You Can Contribute
+
+| Type | Description |
 |---|---|
-| 🔧 **新杠杆** | 发现了一种新的、能改变 AI 思考方式的手法 |
-| 📝 **新提示词** | 为现有领域补充高质量的提示词 |
-| 📂 **新领域** | 增加一个尚未覆盖的领域 |
-| 🧬 **新组合技** | 发现了效果出众的杠杆组合 |
-| 🧪 **实战案例** | 分享某条提示词的使用前后对比 |
-| 🐛 **纠错** | 修正错别字、错误的标签、失效的链接 |
+| 🔧 **New Lever** | A new cognitive technique that reshapes how AI reasons |
+| 📝 **New Prompt** | High-leverage prompts for an existing domain |
+| 📂 **New Domain** | A new domain file not yet covered |
+| 🧬 **New Combo** | A proven 2–4 lever combination |
+| 🧪 **Case Study** | Before/after examples showing real impact |
+| 🐛 **Fixes** | Typos, broken links, or mismatched lever tags |
 
-## 质量标准
+## Quality Bar
 
-### 一条好的提示词
-- ✅ **跨模型通用**：在主流大模型上都有效
-- ✅ **改变思考路径**：不只是改变输出格式
-- ✅ **具体可执行**：拿来就能用，不需要额外解释
-- ✅ **标注杠杆**：末尾标注所用杠杆，例如 `#矛盾约束`
-- ❌ 避免与已有提示词重复
-- ❌ 避免依赖特定模型的私有功能
+### A Great Prompt
+- ✅ **Model-agnostic**: works across ChatGPT, Claude, Gemini, etc.
+- ✅ **Changes the reasoning path**, not just output formatting
+- ✅ **Ready to use** with minimal editing
+- ✅ **Tagged with levers** at the end, e.g. `#contradictory-constraints`
+- ❌ Avoid duplicates or vendor-only syntax
 
-### 一个好的新杠杆
-1. 能用一句话说清楚
-2. 至少能在 3 个不同领域使用
-3. 与现有 41 种杠杆有明显区别
-4. 需要提供：名称、原理、句式、示例
+### A Great New Lever
+1. Can be explained in one sentence
+2. Transfers across at least 3 different domains
+3. Clearly distinct from the existing 41 levers
+4. Includes: name, why it works, pattern, and example
+5. **Sync note**: When adding a new lever, update it in the catalog (`en/levers/README.md` / `levers/README.md`), the assistant prompt (`en/assistant/README.md` / `assistant/README.md`), and the agent skill (`skills/prompt-levers-en/SKILL.md` / `skills/prompt-levers/SKILL.md`). Contributing in one language is totally fine—maintainers can help translate the other.
 
-## 格式规范
+## Formatting
 
-### 提示词格式
+### Prompt Line
 ```markdown
-- 提示词正文。 `#杠杆1` `#杠杆2`
+- Your prompt text here. `#lever-1` `#lever-2`
 ```
 
-### 新领域文件格式
-文件放在 `domains/` 目录，命名为 `序号-领域名.md`，结构如下：
+### New Domain File
+Place English files in `en/domains/NN-domain-name.md` and Chinese files in `domains/NN-领域名.md`:
 
 ```markdown
-# 🔣 领域名
+# 🔣 Domain Name
 
-> 适用：……
+> Use for: ...
 
-## 子分类
-- 提示词。 `#杠杆`
+## Subcategory
+- Prompt text. `#lever`
 
-## 🔥 王牌组合
-（一个组合了 3~4 个杠杆的完整提示词）
+## 🔥 Signature Combo
+(A complete prompt combining 3–4 levers)
 ```
 
-新增领域后，请同步更新 `README.md` 中的领域索引。
+Remember to update the Domain Index in `README.md` (and/or `README.zh-CN.md`).
 
-## 提交流程
+## Commit Prefixes
 
-1. Fork 本仓库
-2. 创建分支：`git checkout -b add/领域名-简述`
-3. 提交修改：`git commit -m "add: 营销增长新增 5 条提示词"`
-4. 发起 Pull Request，并在描述中说明：
-   - 新增 / 修改了什么
-   - （可选）在哪个模型上测试过，效果如何
-
-## 提交信息前缀
-
-| 前缀 | 用途 |
+| Prefix | Use |
 |---|---|
-| `add:` | 新增内容 |
-| `improve:` | 改进现有内容 |
-| `fix:` | 修正错误 |
-| `docs:` | 文档、结构调整 |
+| `add:` | New levers, prompts, or domains |
+| `improve:` | Stronger wording or structure |
+| `fix:` | Typos, tags, or broken links |
+| `docs:` | README or guide updates |
